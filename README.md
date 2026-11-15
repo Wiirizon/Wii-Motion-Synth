@@ -104,9 +104,10 @@ cp icon.png apps/WiiMotionSynth/
 zip -r WiiMotionSynth-v1.3.0.zip apps/
 ```
 
-The GitHub Actions workflow performs these steps automatically when manually
-dispatched. It builds in the `devkitpro/devkitppc:latest` container and
-publishes a rolling `latest` prerelease.
+The GitHub Actions workflow performs these steps automatically on every push
+and pull request. It builds in the `devkitpro/devkitppc:latest` container and
+uploads build artifacts (the `.dol`, `.elf`, and packaged `.zip`) that can be
+downloaded from the Actions tab.
 
 ## Troubleshooting
 
@@ -182,8 +183,8 @@ also require testing on real Wii hardware.
 - The host tests cover the pure logic only. A clean `make` validates
   compilation of the console code, while the settings menu, input, and audio
   behavior require manual hardware testing.
-- The rolling `latest` GitHub release is a manually dispatched prerelease, not
-  a fixed-version release artifact.
+- GitHub Actions builds produce artifacts for testing. Official versioned
+  releases are created manually through the GitHub releases interface.
 
 ## License
 
