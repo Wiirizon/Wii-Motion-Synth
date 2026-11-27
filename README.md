@@ -94,7 +94,7 @@ make clean
 
 ### Manual Packaging
 
-To reproduce the release archive after building:
+To reproduce the v1.3.0 release archive locally after building:
 
 ```sh
 mkdir -p apps/WiiMotionSynth
@@ -104,10 +104,12 @@ cp icon.png apps/WiiMotionSynth/
 zip -r WiiMotionSynth-v1.3.0.zip apps/
 ```
 
-The GitHub Actions workflow performs these steps automatically on every push
-and pull request. It builds in the `devkitpro/devkitppc:latest` container and
-uploads the ready `.dol` and installable `.zip` artifacts to the Actions tab.
-The intermediate `.elf` is not included in the downloadable artifact.
+The GitHub Actions workflow runs for pushes to `main` or `master`, pull
+requests targeting either branch, and manual dispatch. It builds in the
+`devkitpro/devkitppc:latest` container. Its `WiiMotionSynth-build` artifact
+contains the ready `.dol` and `WiiMotionSynth-build.zip`; the manual command
+above creates the differently named `WiiMotionSynth-v1.3.0.zip`. The
+intermediate `.elf` is not included in the downloadable artifact.
 
 ## Troubleshooting
 
