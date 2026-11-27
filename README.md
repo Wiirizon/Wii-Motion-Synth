@@ -106,8 +106,8 @@ zip -r WiiMotionSynth-v1.3.0.zip apps/
 
 The GitHub Actions workflow performs these steps automatically on every push
 and pull request. It builds in the `devkitpro/devkitppc:latest` container and
-uploads build artifacts (the `.dol`, `.elf`, and packaged `.zip`) that can be
-downloaded from the Actions tab.
+uploads the ready `.dol` and installable `.zip` artifacts to the Actions tab.
+The intermediate `.elf` is not included in the downloadable artifact.
 
 ## Troubleshooting
 

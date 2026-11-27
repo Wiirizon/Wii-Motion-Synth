@@ -37,6 +37,5 @@ jobs:
           name: WiiMotionSynth-build
           path: |
             build/WiiMotionSynth.dol
-            build/WiiMotionSynth.elf
             WiiMotionSynth-build.zip
           retention-days: 30
